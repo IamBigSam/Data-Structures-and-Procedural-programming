@@ -1,0 +1,92 @@
+Procedure dot_product(v1[], v2[], n, ByRef ps)
+
+Declare i
+ps = 0
+
+For i = 0 to n-1
+    ps = ps + (v1[i] * v2[i])
+End For
+
+End Procedure
+
+Algorithm OrthogonalVectors
+
+Start
+
+Declare n, pairs, i, j
+Declare v1[50], v2[50]
+Declare ps
+
+Input pairs
+
+For i = 1 to pairs
+
+    Input n
+
+    For j = 0 to n-1
+        Input v1[j]
+    End For
+
+    For j = 0 to n-1
+        Input v2[j]
+    End For
+
+    Call dot_product(v1, v2, n, ps)
+
+    If ps = 0 Then
+        Print "Orthogonal"
+    Else
+        Print "Not Orthogonal"
+    End If
+
+End For
+
+Stop
+
+
+
+Function dot_product(v1[], v2[], n)
+
+Declare i, ps = 0
+
+For i = 0 to n-1
+    ps = ps + (v1[i] * v2[i])
+End For
+
+Return ps
+
+End Function
+
+Algorithm OrthogonalVectors
+
+Start
+
+Declare n, pairs, i, j
+Declare v1[50], v2[50]
+Declare ps
+
+Input pairs
+
+For i = 1 to pairs
+
+    Input n
+
+    For j = 0 to n-1
+        Input v1[j]
+    End For
+
+    For j = 0 to n-1
+        Input v2[j]
+    End For
+
+    ps = dot_product(v1, v2, n)
+
+    If ps = 0 Then
+        Print "Orthogonal"
+    Else
+        Print "Not Orthogonal"
+    End If
+
+End For
+
+Stop

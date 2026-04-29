@@ -1,0 +1,48 @@
+Algorithm SumDistinct
+
+Start
+
+Declare Set1[50], Set2[50]
+Declare n1, n2, i, j
+Declare sum = 0
+Declare found
+
+Input n1
+Input elements of Set1
+
+Input n2
+Input elements of Set2
+
+// Check elements of Set1
+For i = 0 to n1-1
+    found = False
+
+    For j = 0 to n2-1
+        If Set1[i] = Set2[j] Then
+            found = True
+        End If
+    End For
+
+    If found = False Then
+        sum = sum + Set1[i]
+    End If
+End For
+
+// Check elements of Set2
+For i = 0 to n2-1
+    found = False
+
+    For j = 0 to n1-1
+        If Set2[i] = Set1[j] Then
+            found = True
+        End If
+    End For
+
+    If found = False Then
+        sum = sum + Set2[i]
+    End If
+End For
+
+Print sum
+
+Stop
